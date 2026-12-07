@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<package>
+	<metadata>
+		<id>VirtualVolumes.Api.Common</id>
+		<version>##VERSION##</version>
+		<title>Virtual volumes common API</title>
+		<authors>Inglobor</authors>
+		<owners>Inglobor</owners>
+		<copyright>Copyright (c) Luboš Kresta 2026</copyright>
+		
+		<requireLicenseAcceptance>false</requireLicenseAcceptance>
+		
+		<description>Common API functionality for establishing virtual volumes mounted using platform-specific layers such as WinFSP, FUSE, or MacFUSE.</description>
+		<tags>fuse macfuse winfsp interop filesystem storage</tags>
+
+		<license type="expression">Apache-2.0</license>
+		
+		<dependencies>
+			<group targetFramework="net10.0" />
+		</dependencies>
+		
+		<readme>.\readme.md</readme>
+		<releaseNotes>Initial release (pre-release)</releaseNotes>
+		
+		<!--<projectUrl>https://github.com</projectUrl>-->
+		<!--<repository type="git" url="https://github.com.git" branch="main" commit="optional-commit-hash" />-->
+	</metadata>
+	
+	<files>
+		<file src="##ContentRoot##net10.0\*.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\*.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\*.so" target="build\native"/>
+		<file src="##ContentRoot##net10.0\*.dylib" target="build\native" />
+		<file src="##ContentRoot##..\..\Package\VirtualVolumes.Api.Common.targets" target="build" />
+		<file src="##ContentRoot##..\..\Package\readme.md" />
+	</files>
+	
+	<contentFiles>
+	</contentFiles>
+</package>

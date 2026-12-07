@@ -1,0 +1,48 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+	<PropertyGroup>
+		<InvariantGlobalization>true</InvariantGlobalization>
+
+		<AssemblyName>WW.VV.Hosting.$(MSBuildProjectName)</AssemblyName>
+		<RootNamespace>WW.VV.Hosting.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+
+		<!--<PublishSingleFile>true</PublishSingleFile>
+		<PublishTrimmed>true</PublishTrimmed>-->
+
+		<SatelliteResourceLanguages>en-US</SatelliteResourceLanguages>
+
+		<UserSecretsId>ce78cf59-bc15-42b0-b8fc-d614a807972d</UserSecretsId>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="Package/Package.proj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.1" />
+		<PackageReference Include="Serilog" Version="4.2.0" />
+		<PackageReference Include="Serilog.AspNetCore" Version="8.0.2" />
+		<PackageReference Include="Serilog.Extensions.Logging" Version="8.0.0" />
+		<PackageReference Include="Serilog.Sinks.Async" Version="2.1.0" />
+		<PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="8.1.1" />
+		<PackageReference Include="System.CommandLine" Version="2.0.0-beta4.22272.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\APIs\Api.InProc\Api.InProc.csproj" />
+		<ProjectReference Include="..\..\Core.Components\Core.Components.csproj" />
+		<ProjectReference Include="..\..\Core\Core.csproj" />
+		<ProjectReference Include="..\..\Layers\Filter\Filter.csproj" />
+		<ProjectReference Include="..\..\Layers\LocalMirror\LocalMirror.csproj" />
+		<ProjectReference Include="..\..\Layers\Local\Local.csproj" />
+		<ProjectReference Include="..\..\Layers\Perforce.Workspace\Perforce.Workspace.csproj" />
+		<ProjectReference Include="..\..\Layers\PerforceMirror\PerforceMirror.csproj" />
+		<ProjectReference Include="..\..\Layers\Static\Static.csproj" />
+		<ProjectReference Include="..\Common\Common.csproj" />
+	</ItemGroup>
+
+	<Target Name="AddScripts" AfterTargets="Publish">
+		<Exec Command="xcopy &quot;$(ProjectDir)Package\*.ps1&quot; &quot;$(PublishDir)Scripts&quot; /Y /I" />
+		<Exec Command="xcopy &quot;$(ProjectDir)Package\*.bat&quot; &quot;$(PublishDir)Scripts&quot; /Y /I" />
+	</Target>
+</Project>

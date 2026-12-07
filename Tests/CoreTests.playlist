@@ -1,0 +1,18 @@
+<Playlist Version="2.0">
+  <Rule Name="Includes" Match="Any">
+    <Rule Match="All">
+      <Property Name="Solution" />
+      <Rule Match="Any">
+        <Property Name="Project" Value="PerforceMirror.Tests" />
+        <Property Name="Project" Value="Tests.Core" />
+        <Property Name="Project" Value="Api.Managed.Tests" />
+        <Property Name="Project" Value="Common.Tests" />
+        <Property Name="Project" Value="ContentServer.Tests" />
+        <Property Name="Project" Value="Tests.Generated.Windows.NTFS" />
+        <Property Name="Project" Value="Tests.Generated.Windows.VV" />
+        <Property Name="Project" Value="Tests.Generated.Windows.WinFSP" />
+        <Property Name="Project" Value="Tests.Generated.Linux.VV" />
+      </Rule>
+    </Rule>
+  </Rule>
+</Playlist>

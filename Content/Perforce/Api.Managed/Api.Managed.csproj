@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<AssemblyName>WW.VV.Content.Perforce.$(MSBuildProjectName)</AssemblyName>
+		<RootNamespace>WW.VV.Content.Perforce.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+		<AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="..\Api.Native\artifacts\win-x64\$(Configuration)\WW.VV.Content.Perforce.Api.Native.dll" Link="WW.VV.Content.Perforce.Api.Native.dll">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="..\Api.Native\artifacts\Linux\$(Configuration)\WW.VV.Content.Perforce.Api.Native.so" Link="WW.VV.Content.Perforce.Api.Native.so">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="..\Api.Native\artifacts\MacOS\$(Configuration)\WW.VV.Content.Perforce.Api.Native.dylib" Link="WW.VV.Content.Perforce.Api.Native.dylib">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.12" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Common\Common.csproj" />
+	</ItemGroup>
+</Project>

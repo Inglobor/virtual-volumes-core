@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<RootNamespace>WW.VV.Core.Common</RootNamespace>
+
+		<AssemblyName>WW.VV.$(MSBuildProjectName)</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Adapters\WW.VV.Adapters.Common\WW.VV.Adapters.Common.csproj" />
+		<ProjectReference Include="..\Common\Common\Common.csproj" />
+	</ItemGroup>
+</Project>

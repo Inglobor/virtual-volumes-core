@@ -1,0 +1,10 @@
+{
+  "Entries": [
+    {
+      "LogicalPath": "/Windows/NTFS",
+      "PlatformName": "NTFS",
+      "NamespacePrefix": "Windows.NTFS.",
+      "OsName": "Windows"
+    }
+  ]
+}

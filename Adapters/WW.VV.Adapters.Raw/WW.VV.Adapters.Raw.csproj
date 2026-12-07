@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<ProjectReference Include="..\..\Common\Common\Common.csproj" />
+		<ProjectReference Include="..\..\Core\Core.csproj" />
+		<ProjectReference Include="..\WW.VV.Adapters.Common\WW.VV.Adapters.Common.csproj" />
+	</ItemGroup>
+</Project>

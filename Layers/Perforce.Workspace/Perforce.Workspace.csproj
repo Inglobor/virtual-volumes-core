@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<AssemblyName>WW.VV.Layers.$(MSBuildProjectName)</AssemblyName>
+		<RootNamespace>WW.VV.Layers.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Core\Core.csproj" />
+		<ProjectReference Include="..\Local\Local.csproj" />
+		<ProjectReference Include="..\Perforce.Workspace.Configuration\Perforce.Workspace.Configuration.csproj" />
+		<ProjectReference Include="..\PerforceMirror\PerforceMirror.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="ContentSources\Sizes\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.3.13" />
+	</ItemGroup>
+</Project>

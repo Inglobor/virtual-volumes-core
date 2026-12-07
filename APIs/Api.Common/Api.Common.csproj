@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<RootNamespace>WW.VV.Api</RootNamespace>
+		<AssemblyName>WW.VV.$(MSBuildProjectName)</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="Package\Package.proj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Adapters\WW.VV.Adapters.Common\WW.VV.Adapters.Common.csproj" />
+		<ProjectReference Include="..\..\Layers\Local.Configuration\Local.Configuration.csproj" />
+		<ProjectReference Include="..\..\Layers\LocalMirror.Configuration\LocalMirror.Configuration.csproj" />
+		<ProjectReference Include="..\..\Layers\PerforceMirror.Configuration\PerforceMirror.Configuration.csproj" />
+		<ProjectReference Include="..\..\Layers\PerforceShelve.Configuration\PerforceShelve.Configuration.csproj" />
+		<ProjectReference Include="..\..\Layers\Static.Configuration\Static.Configuration.csproj" />
+	</ItemGroup>
+</Project>

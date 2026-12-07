@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<ProjectReference Include="..\..\Common\Common\Common.csproj" />
+		<ProjectReference Include="..\..\Core\Core.csproj" />
+		<ProjectReference Include="..\WW.VV.Adapters.Common\WW.VV.Adapters.Common.csproj" />
+	</ItemGroup>
+	
+	<ItemGroup>
+		<Reference Include="Radium.FS.Interop.x64">
+			<HintPath>$(SolutionDir)Bin\um\Radium.FS.Interop.x64.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+</Project>

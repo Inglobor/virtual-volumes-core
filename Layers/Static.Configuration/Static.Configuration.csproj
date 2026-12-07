@@ -1,0 +1,10 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<AssemblyName>WW.VV.Layers.$(MSBuildProjectName)</AssemblyName>
+		<RootNamespace>WW.VV.Layers.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Common\Common\Common.csproj" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+	<PropertyGroup>
+		<InvariantGlobalization>true</InvariantGlobalization>
+
+		<AssemblyName>WW.VV.Content.Perforce.Proxies.$(MSBuildProjectName)</AssemblyName>
+		<RootNamespace>WW.VV.Content.Perforce.Proxies.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+
+		<!--<PublishSingleFile>true</PublishSingleFile>-->
+		<!--<PublishTrimmed>true</PublishTrimmed>-->
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="Package\Package.proj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Serilog" Version="4.2.0" />
+		<PackageReference Include="Serilog.AspNetCore" Version="8.0.2" />
+		<PackageReference Include="Serilog.Extensions.Logging" Version="8.0.0" />
+		<PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="8.1.1" />
+
+		<PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\..\Hosting\Common\Common.csproj" />
+		<ProjectReference Include="..\..\..\..\Layers\Perforce.Workspace\Perforce.Workspace.csproj" />
+		<ProjectReference Include="..\..\Api.Managed\Api.Managed.csproj" />
+	</ItemGroup>
+
+	<Target Name="AddScripts" AfterTargets="Publish">
+		<Exec Command="xcopy &quot;$(ProjectDir)Package\*.ps1&quot; &quot;$(PublishDir)Scripts&quot; /Y /I" />
+		<Exec Command="xcopy &quot;$(ProjectDir)Package\*.bat&quot; &quot;$(PublishDir)Scripts&quot; /Y /I" />
+	</Target>
+</Project>

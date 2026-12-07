@@ -1,0 +1,6 @@
+@MetadataProxy_HostAddress = http://localhost:5134
+
+GET {{MetadataProxy_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

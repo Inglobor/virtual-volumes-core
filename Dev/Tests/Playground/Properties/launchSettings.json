@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "Playground": {
+      "commandName": "Project",
+      "nativeDebugging": true
+    },
+    "Playground - Linux": {
+      "commandName": "WSL2",
+      "distributionName": "Ubuntu",
+      "commandLineArgs": "\"{OutDir}/Playground.dll\"",
+      "nativeDebugging": true
+    }
+  }
+}

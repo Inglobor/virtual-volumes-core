@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<AssemblyName>WW.VV.Layers.$(MSBuildProjectName)</AssemblyName>
+		<RootNamespace>WW.VV.Layers.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Content\Perforce\Common\Common.csproj" />
+		<ProjectReference Include="..\..\Core\Core.csproj" />
+		<ProjectReference Include="..\LocalMirror\LocalMirror.csproj" />
+		<ProjectReference Include="..\Local\Local.csproj" />
+		<ProjectReference Include="..\PerforceMirror\PerforceMirror.csproj" />
+		<ProjectReference Include="..\PerforceShelve.Configuration\PerforceShelve.Configuration.csproj" />
+		<ProjectReference Include="..\Static\Static.csproj" />
+	</ItemGroup>
+</Project>

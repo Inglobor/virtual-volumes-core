@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<IsPackable>false</IsPackable>
+
+		<RootNamespace>VV.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+		<PackageReference Include="MSTest.TestAdapter" Version="4.4.1" />
+		<PackageReference Include="MSTest.TestFramework" Version="4.4.1" />
+		<PackageReference Include="coverlet.collector" Version="10.0.1">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\..\Common\Tests.Common\Tests.Common.csproj" />
+		<ProjectReference Include="..\..\..\..\Wrappers\Common\Wrappers.Common.csproj" />
+		<ProjectReference Include="..\..\..\..\Wrappers\Wrappers.NTFS\Wrappers.NTFS.csproj" />
+		<ProjectReference Include="..\..\..\..\Wrappers\Wrappers.VV\Wrappers.VV.csproj" />
+		<ProjectReference Include="..\..\..\Core\Tests.Core.csproj" />
+		<ProjectReference Include="..\..\..\Integration\Default\Tests.Integration.Default.csproj" />
+	</ItemGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Exec Command="xcopy /YIR $(SolutionDir)Content\Perforce\ContentServer\3rd\* $(TargetDir)" />
+	</Target>
+</Project>

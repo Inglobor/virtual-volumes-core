@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<AssemblyName>WW.VV.Layers.$(MSBuildProjectName)</AssemblyName>
+		<RootNamespace>WW.VV.Layers.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\APIs\Api.InProc\Api.InProc.csproj" />
+		<ProjectReference Include="..\..\APIs\Api.Tests\Api.Tests.csproj" />
+		<ProjectReference Include="..\..\Common\Tests.Common\Tests.Common.csproj" />
+		<ProjectReference Include="..\..\Core\Core.csproj" />
+		<ProjectReference Include="..\..\Wrappers\Wrappers.VV\Wrappers.VV.csproj" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "Api.Managed.Tests": {
+      "commandName": "Project",
+      "nativeDebugging": true
+    }
+  }
+}

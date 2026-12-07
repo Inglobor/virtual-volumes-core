@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<IsPackable>false</IsPackable>
+
+		<StartupObject>WW.VV.Tests.Generator.Application</StartupObject>
+		<RootNamespace>WW.VV.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+
+		<OutputType>Exe</OutputType>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+		<PackageReference Include="MSTest.TestAdapter" Version="4.4.1" />
+		<PackageReference Include="MSTest.TestFramework" Version="4.4.1" />
+		<PackageReference Include="coverlet.collector" Version="10.0.1">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Tests\Core\Tests.Core.csproj" />
+		<ProjectReference Include="..\..\Tests\Integration\Default\Tests.Integration.Default.csproj" />
+		<ProjectReference Include="..\..\Wrappers\Wrappers.NTFS\Wrappers.NTFS.csproj" />
+		<ProjectReference Include="..\..\Wrappers\Wrappers.POSIX\Wrappers.POSIX.csproj" />
+		<ProjectReference Include="..\Common\Common.csproj" />
+		<ProjectReference Include="..\Tests.Common\Tests.Common.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="GeneratorConfiguration_Test.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="GeneratorConfiguration.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+</Project>

@@ -1,0 +1,54 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<RootNamespace>WW.VV.$(MSBuildProjectName)</RootNamespace>
+		<AssemblyName>WW.VV.$(MSBuildProjectName)</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Common\Tests.Generator\Tests.Generator.csproj" PrivateAssets="All" HasRuntimeOutput="true"/>
+		<ProjectReference Include="..\..\Wrappers\Wrappers.NTFS\Wrappers.NTFS.csproj" PrivateAssets="All" HasRuntimeOutput="true"/>
+		<ProjectReference Include="..\..\Wrappers\Wrappers.VV\Wrappers.VV.csproj" PrivateAssets="All" HasRuntimeOutput="true"/>
+	</ItemGroup>
+
+	<PropertyGroup>
+		<PackageId>VirtualVolumes.Testing</PackageId>
+		<Version>$(Version)</Version>
+		<Authors>Inglobor</Authors>
+		<Description>Test setups and test cases for virtual volume component testing (adapters, layers).</Description>
+		<PackageTags>test;infrastructure;fuse;perforce</PackageTags>
+
+		<PackageLicenseExpression>GPLv3</PackageLicenseExpression>
+
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+	</PropertyGroup>
+
+	<!-- RECOGNITION & LINCENSING FILES -->
+	<ItemGroup>
+		<None Include="README.md" Pack="true" PackagePath="\" />
+		<!--<None Include="LICENSE.txt" Pack="true" PackagePath="\" />
+		<None Include="THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="\" />-->
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Managed Perforce library -->
+		<None Include="bin\$(Configuration)\net10.0\p4api.net.dll" Pack="true" PackagePath="lib\net10.0\" />
+
+		<None Include="bin\$(Configuration)\net10.0\p4bridge.dll" Pack="true" PackagePath="runtimes\win-x64\native\" />
+		<None Include="bin\$(Configuration)\net10.0\WW.VV.Content.Perforce.Api.Native.dll" Pack="true" PackagePath="runtimes\win-x64\native\" />
+		<None Include="bin\$(Configuration)\net10.0\WW.VV.Content.Perforce.Api.Native.so" Pack="true" PackagePath="runtimes\linux-x64\native\" />
+		<None Include="bin\$(Configuration)\net10.0\WW.VV.Content.Perforce.Api.Native.dylib" Pack="true" PackagePath="runtimes\osx\native\" />
+	</ItemGroup>
+
+	<PropertyGroup>
+		<AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
+
+		<TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);AddProjectReferenceToPackage</TargetsForTfmSpecificBuildOutput>
+	</PropertyGroup>
+
+	<!-- Target to add referenced content -->
+	<Target Name="AddProjectReferenceToPackage" DependsOnTargets="ResolveReferences">
+		<ItemGroup>
+			<BuildOutputInPackage Include="@(ReferenceCopyLocalPaths->WithMetadataValue('ReferenceSourceTarget', 'ProjectReference'))" />
+		</ItemGroup>
+	</Target>
+</Project>

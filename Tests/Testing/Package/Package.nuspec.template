@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package>
+	<metadata>
+		<id>VirtualVolumes.Testing</id>
+		<version>##VERSION##</version>
+		<title>Virtual volumes testing support package</title>
+		<authors>Inglobor</authors>
+		<owners>Inglobor</owners>
+		<description>Test setups and test cases for virtual volume component testing (adapters, layers).</description>
+		<dependencies>
+			<group targetFramework="net10.0" />
+		</dependencies>
+		<readme>.\readme.md</readme>
+	</metadata>
+	<files>
+		<file src="##ContentRoot##net10.0\*.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\*.pdb" target="lib\net10.0" />
+		<!-- 
+		<file src="##ContentRoot##net10.0\*.so" target="build\native"/>
+		<file src="##ContentRoot##net10.0\*.dylib" target="build\native" />
+		 -->
+		<file src="##ContentRoot##..\..\Package\VirtualVolumes.Testing.targets" target="build" />
+		<file src="##ContentRoot##..\..\Package\readme.md" />
+	</files>
+	<contentFiles>
+	</contentFiles>
+</package>

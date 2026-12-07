@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="Core.cpp" />
+    <ClCompile Include="TransientFileSys.cpp" />
+    <ClCompile Include="GlobalContext.cpp" />
+    <ClCompile Include="Platform.cpp" />
+    <ClCompile Include="Connection.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="PrintClient.h" />
+    <ClInclude Include="Core.h" />
+    <ClInclude Include="Connection.h" />
+    <ClInclude Include="TransientFileSys.h" />
+    <ClInclude Include="GlobalContext.h" />
+    <ClInclude Include="Platform.h" />
+    <ClInclude Include="TimeOutHandlingMode.h" />
+    <ClInclude Include="ContentClientUser.h" />
+    <ClInclude Include="resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="makefile" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Resource.rc" />
+  </ItemGroup>
+</Project>

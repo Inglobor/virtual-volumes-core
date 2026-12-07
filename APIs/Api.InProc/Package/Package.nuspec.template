@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<package>
+	<metadata>
+		<id>VirtualVolumes.Api.InProc</id>
+		<version>##VERSION##</version>
+		<title>Virtual volumes API for hosting volumes in process</title>
+		<authors>Inglobor</authors>
+		<owners>Inglobor</owners>
+		<description>API functionality for establishing virtual volumes hosted in process.</description>
+		<dependencies>
+			<group targetFramework="net10.0">
+				<!--<dependency id="VirtualVolumes.Api.Common" exclude="all" version="##VERSION##"/>-->
+				<dependency id="VirtualVolumes.Api.Common" version="##VERSION##"/>
+			</group>
+		</dependencies>
+		<readme>.\readme.md</readme>
+	</metadata>
+	<files>
+		<!--<file src="##ContentRoot##net10.0\*.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\*.pdb" target="lib\net10.0" />-->
+
+		<file src="##ContentRoot##net10.0\WW.VV.Adapters.FUSE.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Adapters.FUSE.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Adapters.Raw.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Adapters.Raw.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Api.InProc.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Api.InProc.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Api.InProc.deps.json" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Content.Perforce.Api.Managed.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Content.Perforce.Api.Managed.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Content.Perforce.Api.Native.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Content.Perforce.Api.Native.so" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Content.Perforce.Api.Native.dylib" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Content.Perforce.ContentServer.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Content.Perforce.ContentServer.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Core.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Core.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Fuse.Interop.so" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Fuse.Interop.dylib" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.Factory.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.Factory.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.Local.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.Local.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.LocalMirror.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.LocalMirror.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.PerforceMirror.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.PerforceMirror.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.Perforce.Workspace.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.Perforce.Workspace.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.Static.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.Static.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.Filter.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.Filter.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Wrappers.Common.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Wrappers.Common.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Wrappers.NTFS.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Wrappers.NTFS.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Wrappers.VV.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Wrappers.VV.pdb" target="lib\net10.0" />
+
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.Perforce.Workspace.Configuration.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.Perforce.Workspace.Configuration.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.Filter.Configuration.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.Filter.Configuration.pdb" target="lib\net10.0" />
+
+		<file src="##ContentRoot##net10.0\*.so" target="build\native"/>
+		<file src="##ContentRoot##net10.0\*.dylib" target="build\native" />
+		<file src="##ContentRoot##..\..\Package\VirtualVolumes.Api.InProc.targets" target="build" />
+		<file src="##ContentRoot##..\..\Package\readme.md" />
+	</files>
+	<contentFiles>
+	</contentFiles>
+</package>

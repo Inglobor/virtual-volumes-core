@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+
+		<RuntimeIdentifiers>win-x64;linux-x64</RuntimeIdentifiers>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\Content\Perforce\Api.Managed.Tests\Api.Managed.Tests.csproj" />
+		<ProjectReference Include="..\..\Generated\Windows\VV\Tests.Generated.Windows.VV.csproj" />
+		<ProjectReference Include="..\..\Performance\Default\Tests.Performance.Default.csproj" />
+		<ProjectReference Include="..\Default\Tests.Integration.Default.csproj" />
+	</ItemGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Exec Command="xcopy /YIR $(SolutionDir)Content\Perforce\ContentServer\3rd\* $(TargetDir)" />
+	</Target>
+</Project>

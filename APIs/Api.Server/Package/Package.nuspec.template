@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<package>
+	<metadata>
+		<id>VirtualVolumes.Api.Server</id>
+		<version>##VERSION##</version>
+		<title>Virtual volumes API for hosting volumes on server</title>
+		<authors>Inglobor</authors>
+		<owners>Inglobor</owners>
+		<description>API functionality for establishing virtual volumes hosted on server.</description>
+		<dependencies>
+			<group targetFramework="net10.0">
+				<!--<dependency id="VirtualVolumes.Api.Common" exclude="all"/>-->
+				<dependency id="VirtualVolumes.Api.Common" version="##VERSION##"/>
+			</group>
+		</dependencies>
+		<readme>.\readme.md</readme>
+	</metadata>
+	<files>
+		<!--<file src="##ContentRoot##net10.0\*.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\*.pdb" target="lib\net10.0" />-->
+		<file src="##ContentRoot##net10.0\WW.VV.Adapters.Remote.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Adapters.Remote.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Api.Server.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Api.Server.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Hosting.Common.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Hosting.Common.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.Perforce.Workspace.Configuration.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.Perforce.Workspace.Configuration.pdb" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.Filter.Configuration.dll" target="lib\net10.0" />
+		<file src="##ContentRoot##net10.0\WW.VV.Layers.Filter.Configuration.pdb" target="lib\net10.0" />
+
+		<!--<file src="##ContentRoot##net10.0\*.so" target="build\native"/>-->
+		<!--<file src="##ContentRoot##net10.0\*.dylib" target="build\native" />-->
+		<file src="##ContentRoot##..\..\Package\VirtualVolumes.Api.Server.targets" target="build" />
+		<file src="##ContentRoot##..\..\Package\readme.md" />
+	</files>
+	<contentFiles>
+	</contentFiles>
+</package>

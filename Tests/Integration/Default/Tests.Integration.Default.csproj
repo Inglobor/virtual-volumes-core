@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<IsPackable>false</IsPackable>
+		<RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+
+		<RootNamespace>WW.VV.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+		<PackageReference Include="MSTest.TestAdapter" Version="4.4.1" />
+		<PackageReference Include="MSTest.TestFramework" Version="4.4.1" />
+		<PackageReference Include="coverlet.collector" Version="10.0.1">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\APIs\Api.Tests\Api.Tests.csproj" />
+		<ProjectReference Include="..\..\..\Common\Common\Common.csproj" />
+		<ProjectReference Include="..\..\..\Layers\LocalMirror.Tests\LocalMirror.Tests.csproj" />
+		<ProjectReference Include="..\..\..\Layers\PerforceMirror.Tests\PerforceMirror.Tests.csproj" />
+		<ProjectReference Include="..\..\..\Wrappers\Common\Wrappers.Common.csproj" />
+		<ProjectReference Include="..\..\..\Wrappers\Wrappers.NTFS.Tests\Wrappers.NTFS.Tests.csproj" />
+		<ProjectReference Include="..\..\..\Wrappers\Wrappers.NTFS\Wrappers.NTFS.csproj" />
+		<ProjectReference Include="..\..\..\Wrappers\Wrappers.VV.Tests\Wrappers.VV.Tests.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Include="..\..\..\Content\Perforce\ContentServer\3rd\p4bridge.dll">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="p4api.net">
+			<HintPath>..\..\..\Content\Perforce\ContentServer\3rd\p4api.net.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Exec Command="xcopy /eyi $(ProjectDir)Script\* $(TargetDir)" Condition="$([MSBuild]::IsOSPlatform('Windows'))" />
+	</Target>
+</Project>

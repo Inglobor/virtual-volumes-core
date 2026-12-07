@@ -1,0 +1,73 @@
+{
+  "Entries": [
+    {
+      "LogicalPath": "/Linux/Phys/Native",
+      "OsName": "Linux",
+      "ContentSourceName": "PhysicalFileSystem",
+      "OsIoName": "Native",
+      "VolumeIoName": "None",
+      "NamespacePrefix": "Linux.Phys.Native.",
+      "Description": "Physical file system accessed using POSIX API"
+    },
+    {
+      "LogicalPath": "/Windows/NTFS/Native",
+      "OsName": "Windows",
+      "ContentSourceName": "PhysicalFileSystem",
+      "OsIoName": "Native",
+      "VolumeIoName": "None",
+      "NamespacePrefix": "Windows.NTFS.Native.",
+      "Description": "Physical file system accessed using Windows API."
+    },
+    {
+      "LogicalPath": "/Windows/NTFS/DotNet",
+      "OsName": "Windows",
+      "ContentSourceName": "PhysicalFileSystem",
+      "OsIoName": "DotNet",
+      "VolumeIoName": "None",
+      "NamespacePrefix": "Windows.NTFS.DotNet.",
+      "Description": "Physical file system accessed using DotNet (cross-platform) API."
+    },
+    {
+      "LogicalPath": "/Windows/VV/Content",
+      "OsName": "Windows",
+      "ContentSourceName": "VV",
+      "OsIoName": "None",
+      "VolumeIoName": "VV",
+      "NamespacePrefix": "Windows.VV."
+    },
+    {
+      "LogicalPath": "/Linux/Phys/DotNet",
+      "OsName": "Linux",
+      "ContentSourceName": "PhysicalFileSystem",
+      "OsIoName": "DotNet",
+      "VolumeIoName": "None",
+      "NamespacePrefix": "Linux.Phys.DotNet.",
+      "Description": "Physical file system accessed using DotNet (cross-platform) API."
+    },
+    {
+      "LogicalPath": "/Linux/VV/Content",
+      "OsName": "Linux",
+      "ContentSourceName": "VV",
+      "OsIoName": "None",
+      "VolumeIoName": "VV",
+      "NamespacePrefix": "Linux.VV."
+    },
+    {
+      "LogicalPath": "/Linux/FUSE/DotNet",
+      "OsName": "Linux",
+      "OsIoName": "DotNet",
+      "ContentSourceName": "VV",
+      "VolumeIoName": "FUSE",
+      "NamespacePrefix": "Linux.FUSE.DotNet."
+    },
+    {
+      "LogicalPath": "/Linux/FUSE/Native",
+      "OsName": "Linux",
+      "ContentSourceName": "VV",
+      "OsIoName": "Native",
+      "VolumeIoName": "FUSE",
+      "NamespacePrefix": "Linux.FUSE.Native.",
+      "Description": "FUSE file system accessed using POSIX API"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<AssemblyName>WW.VV.Layers.$(MSBuildProjectName)</AssemblyName>
+		<RootNamespace>WW.VV.Layers.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+		<PackageReference Include="MSTest.TestAdapter" Version="4.4.1" />
+		<PackageReference Include="MSTest.TestFramework" Version="4.4.1" />
+		<PackageReference Include="coverlet.collector" Version="10.0.1">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\APIs\Api.InProc\Api.InProc.csproj" />
+		<ProjectReference Include="..\..\APIs\Api.Tests\Api.Tests.csproj" />
+		<ProjectReference Include="..\..\Common\Tests.Common\Tests.Common.csproj" />
+		<ProjectReference Include="..\..\Content\Perforce\ContentServer\ContentServer.csproj" />
+		<ProjectReference Include="..\..\Core\Core.csproj" />
+		<ProjectReference Include="..\..\Wrappers\Wrappers.NTFS\Wrappers.NTFS.csproj" />
+		<ProjectReference Include="..\..\Wrappers\Wrappers.VV\Wrappers.VV.csproj" />
+	</ItemGroup>
+</Project>

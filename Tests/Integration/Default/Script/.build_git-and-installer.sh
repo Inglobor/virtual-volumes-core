@@ -1,0 +1,1 @@
+. ./.build_git-and-installer-inner.sh > /c/tmp/tmpFile.log

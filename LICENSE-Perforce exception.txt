@@ -1,0 +1,13 @@
+As a special exception to the GNU General Public License version 3 ("GPLv3"), 
+the Copyright Holders of this software grant you permission to link this 
+program's code with the header files and runtime libraries of the Perforce 
+Helix Core C/C++ API (P4API) (or with modified versions of those libraries 
+that use the same license as the P4API), and to copy and distribute the 
+resulting combined work.
+
+Your written code and any other derivative elements that are covered by the 
+GPLv3 must remain entirely subject to all of the terms, requirements, and 
+conditions of the GPLv3 in all other respects. If you modify this file or 
+your project's code, you may extend this exception to your version of the 
+file, but you are not obligated to do so. If you do not wish to do so, delete 
+this exception statement from your version.

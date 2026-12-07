@@ -1,0 +1,6 @@
+@Server_HostAddress = http://localhost:13315
+
+GET {{Server_HostAddress}}/VolumeManagement/
+Accept: application/json
+
+###

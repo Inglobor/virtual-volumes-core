@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+
+		<RuntimeIdentifiers>win-x64;linux-x64</RuntimeIdentifiers>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="8.1.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\APIs\Api.Server\Api.Server.csproj" />
+		<ProjectReference Include="..\..\..\APIs\Api.InProc\Api.InProc.csproj" />
+		<ProjectReference Include="..\..\..\Content\Perforce\Api.Managed.Tests\Api.Managed.Tests.csproj" />
+		<ProjectReference Include="..\..\..\Layers\Perforce.Workspace.Configuration\Perforce.Workspace.Configuration.csproj" />
+		<ProjectReference Include="..\..\..\Layers\Perforce.Workspace\Perforce.Workspace.csproj" />
+		<ProjectReference Include="..\..\..\Tests\Core\Tests.Core.csproj" />
+		<ProjectReference Include="..\..\..\Wrappers\Wrappers.NTFS\Wrappers.NTFS.csproj" />
+		<ProjectReference Include="..\..\..\Wrappers\Wrappers.VV\Wrappers.VV.csproj" />
+	</ItemGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Exec Command="xcopy /YIR $(SolutionDir)Content\Perforce\ContentServer\3rd\* $(TargetDir)" />
+	</Target>
+</Project>

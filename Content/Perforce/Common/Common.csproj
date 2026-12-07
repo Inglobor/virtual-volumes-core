@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<AssemblyName>WW.VV.Content.Perforce.$(MSBuildProjectName)</AssemblyName>
+		<RootNamespace>WW.VV.Content.Perforce.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\Common\Common\Common.csproj" />
+	</ItemGroup>
+</Project>

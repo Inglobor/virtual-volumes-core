@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <RootDirectory>$(MSBuildThisFileDirectory)..\..\..\</RootDirectory>
+    <MiddlewareRootDirectory>$(RootDirectory)Content\Perforce\3rd\</MiddlewareRootDirectory>
+    <LinkedPerforceVersionRootDirectory>$(MiddlewareRootDirectory)p4api-2025.2.2907753</LinkedPerforceVersionRootDirectory>
+  </PropertyGroup>
+  <!-- Ensure build version is in resources -->
+  <Target Name="UpdateResourceFiles" BeforeTargets="ClCompile">
+    <PropertyGroup>
+      <InstancePath>$(MSBuildThisFileDirectory)Resource.rc</InstancePath>
+      <TemplatePath>$(InstancePath).template</TemplatePath>
+      <SpecOriginalInstance>
+      </SpecOriginalInstance>
+      <SpecOriginalInstance Condition="exists('$(InstancePath)')">$([System.IO.File]::ReadAllText("$(InstancePath)"))</SpecOriginalInstance>
+      <SpecTemplate>$([System.IO.File]::ReadAllText("$(TemplatePath)"))</SpecTemplate>
+      <SpecInstance>$(SpecTemplate)</SpecInstance>
+      <SpecInstance>$(SpecInstance.Replace(`##MajorVersion##`, $(MajorVersion)))</SpecInstance>
+      <SpecInstance>$(SpecInstance.Replace(`##MinorVersion##`, $(MinorVersion)))</SpecInstance>
+      <SpecInstance>$(SpecInstance.Replace(`##PatchVersion##`, $(PatchVersion)))</SpecInstance>
+      <SpecInstance>$(SpecInstance.Replace(`##NumericVersion##`, $(NumericVersion0)))</SpecInstance>
+    </PropertyGroup>
+    <Message Text="Skipping resource file '$(InstancePath)' update, content did not change" Importance="High" Condition="'$(SpecInstance)' == '$(SpecOriginalInstance)'" />
+    <Message Text="Updated resource file '$(InstancePath)'" Importance="High" Condition="'$(SpecInstance)' != '$(SpecOriginalInstance)'" />
+    <WriteLinesToFile File="$(InstancePath)" Lines="$(SpecInstance)" Overwrite="true" Condition="'$(SpecInstance)' != '$(SpecOriginalInstance)'" />
+  </Target>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{f87f0365-5069-44e3-96c8-4b8c7328b545}</ProjectGuid>
+    <RootNamespace>Api</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>Api.Native</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(ProjectDir)build\Windows\$(Platform)\$(Configuration)\</OutDir>
+    <TargetName>WW.VV.Content.Perforce.$(ProjectName)</TargetName>
+    <IntDir>$(ProjectDir)build\Windows\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(ProjectDir)build\Windows\$(Platform)\$(Configuration)\</OutDir>
+    <TargetName>WW.VV.Content.Perforce.$(ProjectName)</TargetName>
+    <IntDir>$(ProjectDir)build\Windows\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>OS_NT;_DEBUG;API_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(LinkedPerforceVersionRootDirectory)\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <SupportJustMyCode>false</SupportJustMyCode>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <DisableSpecificWarnings>26495</DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalLibraryDirectories>$(LinkedPerforceVersionRootDirectory)-openssl1.1.1\lib\Win64\Dynamic\$(Configuration);$(MiddlewareRootDirectory)OpenSSL\1.1.1\Win64\lib\Debug</AdditionalLibraryDirectories>
+      <AdditionalDependencies>libclient.lib;libp4api.lib;librpc.lib;libsupp.lib;crypt32.lib;ws2_32.lib;libcrypto64MD.lib;libssl64MD.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copy the output module to /bin folder.</Message>
+      <Command>xcopy /yir $(TargetDir)*.dll $(ProjectDir)artifacts\win-$(Platform)\$(Configuration)\</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>OS_NT;NDEBUG;API_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(LinkedPerforceVersionRootDirectory)\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <AdditionalLibraryDirectories>$(LinkedPerforceVersionRootDirectory)-openssl1.1.1\lib\Win64\Dynamic\$(Configuration);$(MiddlewareRootDirectory)OpenSSL\1.1.1\Win64\lib\Release</AdditionalLibraryDirectories>
+      <AdditionalDependencies>libclient.lib;libp4api.lib;librpc.lib;libsupp.lib;crypt32.lib;ws2_32.lib;libcrypto64MD.lib;libssl64MD.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copy the output module to /bin folder.</Message>
+      <Command>xcopy /yir $(TargetDir)*.dll $(ProjectDir)artifacts\win-$(Platform)\$(Configuration)\</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Connection.cpp" />
+    <ClCompile Include="Core.cpp" />
+    <ClCompile Include="GlobalContext.cpp" />
+    <ClCompile Include="Platform.cpp" />
+    <ClCompile Include="TransientFileSys.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Connection.h" />
+    <ClInclude Include="ContentClientUser.h" />
+    <ClInclude Include="Core.h" />
+    <ClInclude Include="GlobalContext.h" />
+    <ClInclude Include="Platform.h" />
+    <ClInclude Include="PrintClient.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="TimeOutHandlingMode.h" />
+    <ClInclude Include="TransientFileSys.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="makefile" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Resource.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+  <ItemDefinitionGroup>
+    <Link>
+      <Version>$(NumericVersion0)</Version>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

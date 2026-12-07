@@ -1,0 +1,14 @@
+<!-- MSBuild scripts for package creation & deployment -->
+<Project DefaultTarget="Default">
+	<PropertyGroup>
+		<BuildConfiguration>Debug</BuildConfiguration>
+
+		<TargetProjectFolder>$(MSBuildThisFileDirectory)..\</TargetProjectFolder>
+		<TargetProject>$(TargetProjectFolder)Api.Server.csproj</TargetProject>
+
+		<PackageNameRoot>VirtualVolumes.Api.Server</PackageNameRoot>
+		<PackageType>NuGet</PackageType>
+	</PropertyGroup>
+
+	<Import Project="..\..\..\Packages.targets"/>
+</Project>

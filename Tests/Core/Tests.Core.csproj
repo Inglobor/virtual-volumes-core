@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Remove="Ntfs\**" />
+		<EmbeddedResource Remove="Ntfs\**" />
+		<None Remove="Ntfs\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+		<PackageReference Include="MSTest.TestAdapter" Version="4.4.1" />
+		<PackageReference Include="MSTest.TestFramework" Version="4.4.1" />
+		<PackageReference Include="coverlet.collector" Version="10.0.1">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Adapters\WW.VV.Adapters.Common\WW.VV.Adapters.Common.csproj" />
+		<ProjectReference Include="..\..\APIs\Api.InProc\Api.InProc.csproj" />
+		<ProjectReference Include="..\..\APIs\Api.Tests\Api.Tests.csproj" />
+		<ProjectReference Include="..\..\Common\Tests.Common\Tests.Common.csproj" />
+		<ProjectReference Include="..\..\Wrappers\Wrappers.NTFS.Tests\Wrappers.NTFS.Tests.csproj" />
+		<ProjectReference Include="..\..\Wrappers\Wrappers.NTFS\Wrappers.NTFS.csproj" />
+		<ProjectReference Include="..\..\Wrappers\Wrappers.POSIX\Wrappers.POSIX.csproj" />
+		<ProjectReference Include="..\..\Wrappers\Wrappers.VV.Tests\Wrappers.VV.Tests.csproj" />
+		<ProjectReference Include="..\..\Wrappers\Wrappers.VV\Wrappers.VV.csproj" />
+	</ItemGroup>
+</Project>

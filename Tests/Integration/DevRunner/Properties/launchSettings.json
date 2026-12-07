@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "DevRunner": {
+      "commandName": "Project",
+      "nativeDebugging": true
+    },
+    "DevRunner - Linux": {
+      "commandName": "WSL2",
+      "distributionName": "",
+      "commandLineArgs": "\"{OutDir}/DevRunner.dll\"",
+      "nativeDebugging": true
+    }
+  }
+}

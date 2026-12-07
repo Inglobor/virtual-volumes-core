@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<RootNamespace>WW.VV.Api.InProc</RootNamespace>
+		<AssemblyName>WW.VV.$(MSBuildProjectName)</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="Package\Package.proj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Layers\Perforce.Workspace\Perforce.Workspace.csproj" />
+		<ProjectReference Include="..\..\Layers\Filter\Filter.csproj" />
+		<ProjectReference Include="..\..\Wrappers\Wrappers.VV\Wrappers.VV.csproj" />
+		<ProjectReference Include="..\Api.Common\Api.Common.csproj" />
+		<ProjectReference Include="..\..\Adapters\WW.VV.Adapters.Raw\WW.VV.Adapters.Raw.csproj" />
+	</ItemGroup>
+</Project>

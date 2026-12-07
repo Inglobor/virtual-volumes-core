@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<AssemblyName>WW.VV.Content.Perforce.$(MSBuildProjectName)</AssemblyName>
+		<RootNamespace>WW.VV.Content.Perforce.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+
+		<AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+	</PropertyGroup>
+
+	<!-- Internal config -->
+	<PropertyGroup>
+		<SupportP4Api>true</SupportP4Api>
+		<!--<SupportP4Api>false</SupportP4Api>-->
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Remove="3rd\p4bridge.dll" Condition="$(SupportP4Api)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Include="3rd\p4bridge.dll" Condition="$(SupportP4Api)">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.12" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\Common\Common\Common.csproj" />
+		<ProjectReference Include="..\Api.Managed\Api.Managed.csproj" />
+		<ProjectReference Include="..\Common\Common.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="p4api.net" Condition="$(SupportP4Api)">
+			<HintPath>3rd\p4api.net.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+</Project>

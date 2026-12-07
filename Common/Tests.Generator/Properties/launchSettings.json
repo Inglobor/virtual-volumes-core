@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Tests.Generator": {
+      "commandName": "Project",
+      "commandLineArgs": "-Config=GeneratorConfiguration.json -ContentRoot=..\\..\\..\\..\\..\\Tests\\Generated"
+    },
+    "Tests.Generator - local": {
+      "commandName": "Project",
+      "commandLineArgs": "-Config=GeneratorConfiguration_Test.json -ContentRoot=..\\..\\..\\..\\..\\Tests\\Generated"
+    }
+  }
+}

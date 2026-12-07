@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<AssemblyName>WW.VV.$(MSBuildProjectName)</AssemblyName>
+		<RootNamespace>WW.VV.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Api.InProc\Api.InProc.csproj" />
+		<ProjectReference Include="..\..\Common\Tests.Common\Tests.Common.csproj" />
+	</ItemGroup>
+</Project>

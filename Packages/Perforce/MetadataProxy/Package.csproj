@@ -1,0 +1,10 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<RootNamespace>WW.VV.Api</RootNamespace>
+		<AssemblyName>WW.VV.Content.Perforce.Proxies.MetadataProxy.$(MSBuildProjectName)</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\Content\Perforce\Proxies\MetadataProxy\MetadataProxy.csproj" />
+	</ItemGroup>
+</Project>

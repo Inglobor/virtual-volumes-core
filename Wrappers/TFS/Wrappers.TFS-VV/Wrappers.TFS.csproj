@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<RootNamespace>WW.VV.$(MSBuildProjectName)</RootNamespace>
+
+		<AssemblyName>WW.VV.$(MSBuildProjectName)</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\Core\Core.csproj" />
+		<ProjectReference Include="..\..\Common\Wrappers.Common.csproj" />
+		<ProjectReference Include="..\..\Wrappers.NTFS\Wrappers.NTFS.csproj" />
+	</ItemGroup>
+</Project>

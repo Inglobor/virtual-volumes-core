@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<RootNamespace>WW.VV.Api.InProc</RootNamespace>
+		<AssemblyName>WW.VV.$(MSBuildProjectName)</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="Package\Package.proj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Adapters\WW.VV.Adapters.Remote\WW.VV.Adapters.Remote.csproj" />
+		<ProjectReference Include="..\..\Layers\Perforce.Workspace.Configuration\Perforce.Workspace.Configuration.csproj" />
+		<ProjectReference Include="..\..\Layers\Filter.Configuration\Filter.Configuration.csproj" />
+		<ProjectReference Include="..\Api.Common\Api.Common.csproj" />
+	</ItemGroup>
+</Project>
