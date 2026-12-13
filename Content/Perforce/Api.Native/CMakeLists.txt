@@ -18,15 +18,14 @@ endif()
 
 # Package URLs
 if(APPLE)
-	set(P4API_URL "https://api.github.com/repos/Inglobor/p4-cli-api-25.2/releases/assets/793308238")
-	set(OPENSSL_URL "https://api.github.com/repos/Inglobor/p4-cli-api-25.2/releases/assets/793306819")
+	set(P4API_URL "https://github.com/Inglobor/p4-cli-api-25.2/releases/download/v0.1.0/p4api-2025.2.3086021-static-macosx120u.tar.gz")
+	set(OPENSSL_URL "https://github.com/Inglobor/p4-cli-api-25.2/releases/download/v0.1.0/openssl-3.5.9-static-macosx12u.tar.gz")
 elseif(LINUX)
-	# set(P4API_URL "https://github.com/Inglobor/p4-cli-api-25.2/releases/download/v0.1.0-alpha.1/p4api-linux26x86_64.release.tar.gz")
-	set(P4API_URL "https://api.github.com/repos/Inglobor/p4-cli-api-25.2/releases/assets/793307536")
-	set(OPENSSL_URL "https://api.github.com/repos/Inglobor/p4-cli-api-25.2/releases/assets/793306644")
+	set(P4API_URL "https://github.com/Inglobor/p4-cli-api-25.2/releases/download/v0.1.0/p4api-2025.2.3086021-static-linux26x86_64.tar.gz")
+	set(OPENSSL_URL "https://github.com/Inglobor/p4-cli-api-25.2/releases/download/v0.1.0/openssl-3.5.9-static-linux-x86_64.tar.gz")
 elseif(WIN32)
-	set(P4API_URL "https://api.github.com/repos/Inglobor/p4-cli-api-25.2/releases/assets/793309067")
-	set(OPENSSL_URL "https://api.github.com/repos/Inglobor/p4-cli-api-25.2/releases/assets/793306983")
+	set(P4API_URL "https://github.com/Inglobor/p4-cli-api-25.2/releases/download/v0.1.0/p4api-2025.2.3086021-static-windows-x86_64.tar.gz")
+	set(OPENSSL_URL "https://github.com/Inglobor/p4-cli-api-25.2/releases/download/v0.1.0/openssl-3.5.9-static-windows-x86_64.tar.gz")
 endif()
 
 # Auth headers for the time being as repo is private
