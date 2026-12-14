@@ -16,18 +16,8 @@
 		<PackagePrivateDependencies>NativeDependencies</PackagePrivateDependencies>
 	</PropertyGroup>
 
-	<Target Name="NativeDependencies">
-		<Message Text="Building native interop for P4 for Windows"/>
-		<MSBuild Projects="$(SolutionFolder)Content\Perforce\Api.Native\Api.Native.vcxproj" Properties="Configuration=$(BuildConfiguration);Platform=x64"/>
-
-		<PropertyGroup>
-			<LinuxBuildConfiguration>debug</LinuxBuildConfiguration>
-			<LinuxBuildConfiguration Condition="'$(BuildConfiguration)' == 'release'">release</LinuxBuildConfiguration>
-		</PropertyGroup>
-		
-		<Message Text="Building native interop for P4 for Linux"/>
-		<Exec WorkingDirectory="$(SolutionFolder)Content\Perforce\Api.Native\" Command="wsl make BUILD_CONFIGURATION=$(LinuxBuildConfiguration) all"/>
-	</Target>
+	<Import Project="$(SolutionFolder)Content/Perforce/Api.Native/Project.targets"/>
+	<Target Name="NativeDependencies" DependsOnTargets="UpdateNativeInteropVersion;BuildNativeInterop"/>
 	
 	<Import Project="$(SolutionFolder)Packages.targets"/>
 </Project>

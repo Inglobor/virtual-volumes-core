@@ -1,0 +1,38 @@
+<Project DefaultTarget="Default">
+	<Target Name="UpdateNativeInteropVersion">
+		<PropertyGroup>
+			<InstancePath>$(MSBuildThisFileDirectory)Resource.rc</InstancePath>
+			<TemplatePath>$(InstancePath).template</TemplatePath>
+			<SpecOriginalInstance/>
+			<SpecOriginalInstance Condition="exists('$(InstancePath)')">$([System.IO.File]::ReadAllText("$(InstancePath)"))</SpecOriginalInstance>
+			<SpecTemplate>$([System.IO.File]::ReadAllText("$(TemplatePath)"))</SpecTemplate>
+			<SpecInstance>$(SpecTemplate)</SpecInstance>
+			<SpecInstance>$(SpecInstance.Replace(`##MajorVersion##`, $(MajorVersion)))</SpecInstance>
+			<SpecInstance>$(SpecInstance.Replace(`##MinorVersion##`, $(MinorVersion)))</SpecInstance>
+			<SpecInstance>$(SpecInstance.Replace(`##PatchVersion##`, $(PatchVersion)))</SpecInstance>
+			<SpecInstance>$(SpecInstance.Replace(`##NumericVersion##`, $(NumericVersion0)))</SpecInstance>
+		</PropertyGroup>
+
+		<Message Text="Skipping resource file '$(InstancePath)' update, content did not change" Importance="High" Condition="'$(SpecInstance)' == '$(SpecOriginalInstance)'" />
+		<Message Text="Updated resource file '$(InstancePath)'" Importance="High" Condition="'$(SpecInstance)' != '$(SpecOriginalInstance)'" />
+		
+		<WriteLinesToFile File="$(InstancePath)" Lines="$(SpecInstance)" Overwrite="true" Condition="'$(SpecInstance)' != '$(SpecOriginalInstance)'" />
+	</Target>
+
+	<Target Name="BuildNativeInterop">
+		<Message Text="Building native interop for P4 for Windows"/>
+		
+		<PropertyGroup>
+			<WindowsBuildConfiguration>Debug</WindowsBuildConfiguration>
+			<WindowsBuildConfiguration Condition="'$(BuildConfiguration)' == 'release'">Release</WindowsBuildConfiguration>
+		</PropertyGroup>
+
+		<Exec WorkingDirectory="$(SolutionFolder)Content\Perforce\Api.Native\" Command="cmake -B build\Windows"/>
+		<Exec WorkingDirectory="$(SolutionFolder)Content\Perforce\Api.Native\" Command="cmake --build build\Windows --config $(WindowsBuildConfiguration)"/>
+		
+		<Message Text="Building native interop for P4 for Linux"/>
+
+		<Exec WorkingDirectory="$(SolutionFolder)Content\Perforce\Api.Native\" Command="wsl -d Ubuntu-26 which cmake; cmake -B build/Linux/Release -DCMAKE_BUILD_TYPE=Release; cmake --build build/Linux/Release" Condition="'$(BuildConfiguration)' == 'release'"/>
+		<Exec WorkingDirectory="$(SolutionFolder)Content\Perforce\Api.Native\" Command="wsl -d Ubuntu-26 which cmake; cmake -B build/Linux/Debug -DCMAKE_BUILD_TYPE=Debug; cmake --build build/Linux/Debug" Condition="'$(BuildConfiguration)' != 'release'"/>
+	</Target>
+</Project>
