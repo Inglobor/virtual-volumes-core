@@ -84,10 +84,10 @@ elseif(LINUX)
 
 	target_link_libraries(P4Api
 		INTERFACE 
-			${p4api-package_SOURCE_DIR}/lib/$<CONFIG>/libclient.a
-			${p4api-package_SOURCE_DIR}/lib/$<CONFIG>/librpc.a
-			${p4api-package_SOURCE_DIR}/lib/$<CONFIG>/libsupp.a
-			${p4api-package_SOURCE_DIR}/lib/$<CONFIG>/libp4script_c.a
+			${p4api-package_SOURCE_DIR}/lib/$<LOWER_CASE:$<CONFIG>>/libclient.a
+			${p4api-package_SOURCE_DIR}/lib/$<LOWER_CASE:$<CONFIG>>/librpc.a
+			${p4api-package_SOURCE_DIR}/lib/$<LOWER_CASE:$<CONFIG>>/libsupp.a
+			${p4api-package_SOURCE_DIR}/lib/$<LOWER_CASE:$<CONFIG>>/libp4script_c.a
 			${openssl-package_SOURCE_DIR}/lib/libssl.a
 			${openssl-package_SOURCE_DIR}/lib/libcrypto.a
 			zstd
