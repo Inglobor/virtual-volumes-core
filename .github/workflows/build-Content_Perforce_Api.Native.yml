@@ -1,11 +1,11 @@
-name: Build /Content/Perforce/Api.Native for MacOS
+name: Build /Content/Perforce/Api.Native for MacOS & Linux
 
 on:
   push:
     branches: [ main ]
     paths:
       - 'Content/Perforce/Api.Native/**'
-      - '.github/workflows/build-Content_Perforce_Api.Native-MacOS.yml'
+      - '.github/workflows/build-Content_Perforce_Api.Native.yml'
   workflow_dispatch: # Allows manual triggers from the GitHub Actions tab
 
 jobs:
@@ -20,7 +20,7 @@ jobs:
         uses: actions/checkout@v6
         env:
           GIT_DEFAULT_HASH: sha256
-          
+
       - name: Configure CMake
         run: cmake -B build/MacOS/Release -DCMAKE_BUILD_TYPE=Release
 
@@ -32,5 +32,31 @@ jobs:
         with:
           name: Content_Perforce_Api.Native-MacOS
           path: Content/Perforce/Api.Native/artifacts/MacOS/Release/WW.VV.Content.Perforce.Api.Native.dylib
+          if-no-files-found: error
+          retention-days: 90
+
+  build-ubuntu:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Content/Perforce/Api.Native
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        env:
+          GIT_DEFAULT_HASH: sha256
+
+      - name: Configure CMake
+        run: cmake -B build/Linux/Release -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build Native Module
+        run: cmake --build build/Linux/Release --config Release
+
+      - name: Upload Linux .so Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Content_Perforce_Api.Native-Linux
+          path: Content/Perforce/Api.Native/artifacts/Linux/Release/WW.VV.Content.Perforce.Api.Native.so
           if-no-files-found: error
           retention-days: 90
