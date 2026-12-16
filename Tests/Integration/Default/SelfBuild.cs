@@ -34,7 +34,6 @@ namespace WW.VV.Tests.Integration.Default
             CopyContent(fileSystem, vvPath, Path.Combine(fileSystem.Root, "vv"));
             CopyContent(fileSystem, Path.Combine(vvPath, "..", "Test", "Common", "Common"), Path.Combine(fileSystem.Root, "Test", "Common", "Common"));
             CopyContent(fileSystem, Path.Combine(vvPath, "..", "Test", "Common", "Common.Tests"), Path.Combine(fileSystem.Root, "Test", "Common", "Common.Tests"));
-            CopyContent(fileSystem, Path.Combine(vvPath, "..", "Test", "Client", "Windows", "Radium.FS.Interop"), Path.Combine(fileSystem.Root, "Test", "Client", "Windows", "Radium.FS.Interop"));
             CopyContent(fileSystem, Path.Combine(vvPath, "..", "Test", "System"), Path.Combine(fileSystem.Root, "Test", "System"));
         }
 
