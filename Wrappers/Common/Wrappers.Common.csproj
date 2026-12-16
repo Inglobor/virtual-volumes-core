@@ -1,11 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<RootNamespace>WW.VV.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
 
-  <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-    <RootNamespace>WW.VV.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
-
-    <AssemblyName>WW.VV.$(MSBuildProjectName)</AssemblyName>
-  </PropertyGroup>
+		<AssemblyName>WW.VV.$(MSBuildProjectName)</AssemblyName>
+	</PropertyGroup>
 </Project>
