@@ -1,7 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
 
-using Perforce.P4;
-
 using System;
 using System.Net.Http.Json;
 

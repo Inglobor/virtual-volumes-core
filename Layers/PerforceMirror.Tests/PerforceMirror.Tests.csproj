@@ -12,6 +12,8 @@
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
+
+		<PackageReference Include="p4api.net" Version="2026.1.299.3959" />
 	</ItemGroup>
 
 	<ItemGroup>

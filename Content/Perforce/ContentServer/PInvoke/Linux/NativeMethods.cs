@@ -1,7 +1,5 @@
 ﻿using Microsoft.Win32.SafeHandles;
 
-using Perforce.P4;
-
 using System.Diagnostics;
 using System.Runtime.ConstrainedExecution;
 using System.Runtime.InteropServices;

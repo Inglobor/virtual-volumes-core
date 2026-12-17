@@ -10,7 +10,6 @@ using System.Reflection.Metadata;
 using WW.VV.Content.Perforce.ContentServer.PInvoke.Windows;
 using WW.Common.IO;
 using WW.VV.Content.Perforce.Api.Managed;
-using Perforce.P4;
 using WW.VV.Content.Perforce.ContentServer.Shelve;
 using System.IO;
 using WW.VV.Content.Perforce.ContentServer.PInvoke.Linux;

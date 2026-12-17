@@ -14,7 +14,6 @@ using System.Text;
 using System;
 using WW.VV.Common.Paths;
 using WW.VV.Common.Cache2;
-using Perforce.P4;
 using WW.VV.Content.Perforce.ContentServer.Standard;
 using WW.VV.Content.Perforce.ContentServer.Sources;
 using WW.VV.Common.Components;

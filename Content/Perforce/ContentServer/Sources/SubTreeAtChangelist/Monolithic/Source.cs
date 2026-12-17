@@ -1,7 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
 
-using Perforce.P4;
-
 using System.Diagnostics.CodeAnalysis;
 using WW.VV.Common.Paths;
 using WW.VV.Content.Perforce.Api.Managed.Sources.Content.Fragmented;

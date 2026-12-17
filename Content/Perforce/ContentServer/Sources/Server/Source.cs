@@ -1,7 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
 
-using Perforce.P4;
-
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;

@@ -10,7 +10,7 @@
 
         public Core(ILowLevelContentServer? contentServer = null)
         {
-            m_ServerImplementation = contentServer ?? new Naive.NaiveContentServer();
+            m_ServerImplementation = contentServer ?? throw new InvalidOperationException("No content server provided");
         }
 
         public ILowLevelContentServer GetContentServer()
