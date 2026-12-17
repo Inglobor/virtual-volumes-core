@@ -12,10 +12,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="ContentSources\Sizes\" />
+		<Folder Include="ContentSources\Sizes\" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.3.13" />
+		<PackageReference Include="Microsoft.AspNetCore.Http" Version="2.3.15" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.3.15" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.Core" Version="2.3.15" />
 	</ItemGroup>
 </Project>
