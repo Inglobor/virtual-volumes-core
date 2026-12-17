@@ -2,7 +2,6 @@
 using WW.VV.Common.Paths;
 using WW.VV.Content.Perforce.Api.Managed.Sources;
 using WW.VV.Content.Perforce.Common;
-using P4 = Perforce.P4;
 
 namespace WW.VV.Content.Perforce.ContentServer.Naive
 {

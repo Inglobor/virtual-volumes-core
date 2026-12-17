@@ -19,8 +19,4 @@
 		<ProjectReference Include="..\..\..\Wrappers\Wrappers.NTFS\Wrappers.NTFS.csproj" />
 		<ProjectReference Include="..\..\..\Wrappers\Wrappers.VV\Wrappers.VV.csproj" />
 	</ItemGroup>
-
-	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
-		<Exec Command="xcopy /YIR $(SolutionDir)Content\Perforce\ContentServer\3rd\* $(TargetDir)" />
-	</Target>
 </Project>

@@ -17,8 +17,6 @@ using WW.VV.Common.Cache2;
 using WW.VV.Content.Perforce.ContentServer;
 using WW.VV.Layers.Filter;
 
-using WW.VV.Adapters.WinFSP.API;
-
 namespace WW.VV.Tools.Mount.Server
 {
     public static partial class EntryPoint
@@ -119,7 +117,7 @@ namespace WW.VV.Tools.Mount.Server
             filter.Exclude("/Engine/Sources/Test3");
             filter.Exclude("/Sources");
             builder.WithFilterLayer("filter", filter);
-            builder.UseWinFSPAdapter();
+            // builder.UseWinFSPAdapter();
 
             builder.WithHost(new Uri("http://localhost:13315"));
 

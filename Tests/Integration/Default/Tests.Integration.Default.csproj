@@ -27,18 +27,6 @@
 		<ProjectReference Include="..\..\..\Wrappers\Wrappers.VV.Tests\Wrappers.VV.Tests.csproj" />
 	</ItemGroup>
 
-	<ItemGroup>
-		<Content Include="..\..\..\Content\Perforce\ContentServer\3rd\p4bridge.dll">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Content>
-	</ItemGroup>
-
-	<ItemGroup>
-		<Reference Include="p4api.net">
-			<HintPath>..\..\..\Content\Perforce\ContentServer\3rd\p4api.net.dll</HintPath>
-		</Reference>
-	</ItemGroup>
-
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
 		<Exec Command="xcopy /eyi $(ProjectDir)Script\* $(TargetDir)" Condition="$([MSBuild]::IsOSPlatform('Windows'))" />
 	</Target>

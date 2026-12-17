@@ -25,8 +25,4 @@
 		<ProjectReference Include="..\..\..\Core\Tests.Core.csproj" />
 		<ProjectReference Include="..\..\..\Integration\Default\Tests.Integration.Default.csproj" />
 	</ItemGroup>
-
-	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
-		<Exec Command="xcopy /YIR $(SolutionDir)Content\Perforce\ContentServer\3rd\* $(TargetDir)" />
-	</Target>
 </Project>

@@ -30,10 +30,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<!-- Managed Perforce library -->
-		<None Include="bin\$(Configuration)\net10.0\p4api.net.dll" Pack="true" PackagePath="lib\net10.0\" />
-
-		<None Include="bin\$(Configuration)\net10.0\p4bridge.dll" Pack="true" PackagePath="runtimes\win-x64\native\" />
 		<None Include="bin\$(Configuration)\net10.0\WW.VV.Content.Perforce.Api.Native.dll" Pack="true" PackagePath="runtimes\win-x64\native\" />
 		<None Include="bin\$(Configuration)\net10.0\WW.VV.Content.Perforce.Api.Native.so" Pack="true" PackagePath="runtimes\linux-x64\native\" />
 		<None Include="bin\$(Configuration)\net10.0\WW.VV.Content.Perforce.Api.Native.dylib" Pack="true" PackagePath="runtimes\osx\native\" />
