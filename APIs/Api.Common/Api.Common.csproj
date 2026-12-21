@@ -9,12 +9,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\Adapters\WW.VV.Adapters.Common\WW.VV.Adapters.Common.csproj" />
-		<ProjectReference Include="..\..\Layers\Local.Configuration\Local.Configuration.csproj" />
-		<ProjectReference Include="..\..\Layers\LocalMirror.Configuration\LocalMirror.Configuration.csproj" />
-		<ProjectReference Include="..\..\Layers\PerforceMirror.Configuration\PerforceMirror.Configuration.csproj" />
-		<ProjectReference Include="..\..\Layers\PerforceShelve.Configuration\PerforceShelve.Configuration.csproj" />
-		<ProjectReference Include="..\..\Layers\Static.Configuration\Static.Configuration.csproj" />
+		<ProjectReference Include="..\..\Adapters\WW.VV.Adapters.Common\WW.VV.Adapters.Common.csproj" PrivateAssets="All"/>
+		<ProjectReference Include="..\..\Layers\Local.Configuration\Local.Configuration.csproj" PrivateAssets="All"/>
+		<ProjectReference Include="..\..\Layers\LocalMirror.Configuration\LocalMirror.Configuration.csproj" PrivateAssets="All"/>
+		<ProjectReference Include="..\..\Layers\PerforceMirror.Configuration\PerforceMirror.Configuration.csproj" PrivateAssets="All"/>
+		<ProjectReference Include="..\..\Layers\PerforceShelve.Configuration\PerforceShelve.Configuration.csproj" PrivateAssets="All"/>
+		<ProjectReference Include="..\..\Layers\Static.Configuration\Static.Configuration.csproj" PrivateAssets="All"/>
 	</ItemGroup>
 
 	<!-- NuGet package -->
