@@ -10,6 +10,7 @@
 		<ProjectReference Include="..\..\Wrappers\Wrappers.VV\Wrappers.VV.csproj" PrivateAssets="All" HasRuntimeOutput="true"/>
 	</ItemGroup>
 
+	<!-- NuGet package -->
 	<PropertyGroup>
 		<PackageId>VirtualVolumes.Testing</PackageId>
 		<Version>$(Version)</Version>

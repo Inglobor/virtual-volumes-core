@@ -16,4 +16,48 @@
 		<ProjectReference Include="..\..\Layers\PerforceShelve.Configuration\PerforceShelve.Configuration.csproj" />
 		<ProjectReference Include="..\..\Layers\Static.Configuration\Static.Configuration.csproj" />
 	</ItemGroup>
+
+	<!-- NuGet package -->
+	<PropertyGroup>
+		<PackageId>VirtualVolumes.Api.Common</PackageId>
+		<Title>Virtual volumes common API</Title>
+
+		<Version>$(Version)</Version>
+		<Authors>Inglobor</Authors>
+		<Description>Common API functionality for establishing virtual volumes mounted using platform-specific layers such as WinFSP, FUSE, or MacFUSE.</Description>
+		<PackageTags>fuse;macfuse;winfsp;interop;filesystem;storage</PackageTags>
+
+		<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+		<!--<Copyright>$(BaseCopyright)</Copyright>-->
+		<Copyright>Copyright 2022-2026 Inglobor</Copyright>
+
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageReleaseNotes>Initial release (pre-release)</PackageReleaseNotes>
+
+		<PackageProjectUrl>https://github.com/Inglobor/virtual-volumes-core</PackageProjectUrl>
+		<RepositoryType>git</RepositoryType>
+		<RepositoryUrl>https://github.com/Inglobor/virtual-volumes-core</RepositoryUrl>
+
+		<!-- TODO: File placement/native modules - are there any? -->
+	</PropertyGroup>
+
+	<!-- RECOGNITION & LINCENSING FILES -->
+	<ItemGroup>
+		<None Include="Package\README.md" Pack="true" PackagePath="\" />
+		<!--<None Include="LICENSE.txt" Pack="true" PackagePath="\" />
+		<None Include="THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="\" />-->
+	</ItemGroup>
+
+	<PropertyGroup>
+		<AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
+
+		<TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);AddProjectReferenceToPackage</TargetsForTfmSpecificBuildOutput>
+	</PropertyGroup>
+
+	<!-- Target to add referenced content -->
+	<Target Name="AddProjectReferenceToPackage" DependsOnTargets="ResolveReferences">
+		<ItemGroup>
+			<BuildOutputInPackage Include="@(ReferenceCopyLocalPaths->WithMetadataValue('ReferenceSourceTarget', 'ProjectReference'))" />
+		</ItemGroup>
+	</Target>
 </Project>
