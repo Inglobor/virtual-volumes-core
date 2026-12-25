@@ -3,24 +3,33 @@
 	<metadata>
 		<id>VirtualVolumes.Api.InProc</id>
 		<version>##VERSION##</version>
-		<title>Virtual volumes API for hosting volumes in process</title>
+		<!-- <Version>$(Version)</Version> -->
+		<title>Virtual volumes API for hosting volumes in-process</title>
 		<authors>Inglobor</authors>
 		<owners>Inglobor</owners>
-		<description>API functionality for establishing virtual volumes hosted in process.</description>
+		<description>API functionality for establishing virtual volumes hosted in-process.</description>
+		<tags>filesystem storage</tags>
+
+    	<license type="expression">GPLv3</license>
+    	<licenseUrl>https://licenses.nuget.org/GPLv3</licenseUrl>
+
+		<!--<Copyright>$(BaseCopyright)</Copyright>-->
+		<copyright>Copyright 2022-2026 Inglobor</copyright>
+
+    	<repository type="git" url="https://github.com/Inglobor/virtual-volumes-core" />
+
 		<dependencies>
 			<group targetFramework="net10.0">
-				<!--<dependency id="VirtualVolumes.Api.Common" exclude="all" version="##VERSION##"/>-->
 				<dependency id="VirtualVolumes.Api.Common" version="##VERSION##"/>
 			</group>
 		</dependencies>
-		<readme>.\readme.md</readme>
+
+		<readme>README.md</readme>
+		<releaseNotes>Initial release (pre-release)</releaseNotes>
+
+		<projectUrl>https://github.com/Inglobor/virtual-volumes-core</projectUrl>
 	</metadata>
 	<files>
-		<!--<file src="##ContentRoot##net10.0\*.dll" target="lib\net10.0" />
-		<file src="##ContentRoot##net10.0\*.pdb" target="lib\net10.0" />-->
-
-		<file src="##ContentRoot##net10.0\WW.VV.Adapters.FUSE.dll" target="lib\net10.0" />
-		<file src="##ContentRoot##net10.0\WW.VV.Adapters.FUSE.pdb" target="lib\net10.0" />
 		<file src="##ContentRoot##net10.0\WW.VV.Adapters.Raw.dll" target="lib\net10.0" />
 		<file src="##ContentRoot##net10.0\WW.VV.Adapters.Raw.pdb" target="lib\net10.0" />
 		<file src="##ContentRoot##net10.0\WW.VV.Api.InProc.dll" target="lib\net10.0" />
@@ -35,8 +44,6 @@
 		<file src="##ContentRoot##net10.0\WW.VV.Content.Perforce.ContentServer.pdb" target="lib\net10.0" />
 		<file src="##ContentRoot##net10.0\WW.VV.Core.dll" target="lib\net10.0" />
 		<file src="##ContentRoot##net10.0\WW.VV.Core.pdb" target="lib\net10.0" />
-		<file src="##ContentRoot##net10.0\WW.VV.Fuse.Interop.so" target="lib\net10.0" />
-		<file src="##ContentRoot##net10.0\WW.VV.Fuse.Interop.dylib" target="lib\net10.0" />
 		<file src="##ContentRoot##net10.0\WW.VV.Layers.Factory.dll" target="lib\net10.0" />
 		<file src="##ContentRoot##net10.0\WW.VV.Layers.Factory.pdb" target="lib\net10.0" />
 		<file src="##ContentRoot##net10.0\WW.VV.Layers.Local.dll" target="lib\net10.0" />
@@ -66,7 +73,7 @@
 		<file src="##ContentRoot##net10.0\*.so" target="build\native"/>
 		<file src="##ContentRoot##net10.0\*.dylib" target="build\native" />
 		<file src="##ContentRoot##..\..\Package\VirtualVolumes.Api.InProc.targets" target="build" />
-		<file src="##ContentRoot##..\..\Package\readme.md" />
+		<file src="##ContentRoot##..\..\Package\README.md" />
 	</files>
 	<contentFiles>
 	</contentFiles>
