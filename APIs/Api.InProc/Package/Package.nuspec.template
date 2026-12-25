@@ -60,8 +60,6 @@
 		<file src="##ContentRoot##net10.0\WW.VV.Layers.Filter.pdb" target="lib\net10.0" />
 		<file src="##ContentRoot##net10.0\WW.VV.Wrappers.Common.dll" target="lib\net10.0" />
 		<file src="##ContentRoot##net10.0\WW.VV.Wrappers.Common.pdb" target="lib\net10.0" />
-		<file src="##ContentRoot##net10.0\WW.VV.Wrappers.NTFS.dll" target="lib\net10.0" />
-		<file src="##ContentRoot##net10.0\WW.VV.Wrappers.NTFS.pdb" target="lib\net10.0" />
 		<file src="##ContentRoot##net10.0\WW.VV.Wrappers.VV.dll" target="lib\net10.0" />
 		<file src="##ContentRoot##net10.0\WW.VV.Wrappers.VV.pdb" target="lib\net10.0" />
 

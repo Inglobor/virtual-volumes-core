@@ -1,4 +1,4 @@
-msbuild Api.InProc.csproj
+msbuild Api.InProc.csproj %*
 
-msbuild Package/Package.proj /t:PublishPackage
-msbuild Package/Package.proj /t:UploadSymbols
+msbuild Package/Package.proj /t:PublishPackage %*
+msbuild Package/Package.proj /t:UploadSymbols %*
