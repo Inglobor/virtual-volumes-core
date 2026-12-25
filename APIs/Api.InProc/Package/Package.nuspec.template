@@ -10,8 +10,7 @@
 		<description>API functionality for establishing virtual volumes hosted in-process.</description>
 		<tags>filesystem storage</tags>
 
-    	<license type="expression">GPLv3</license>
-    	<licenseUrl>https://licenses.nuget.org/GPLv3</licenseUrl>
+		<license type="expression">GPL-3.0-only</license>
 
 		<!--<Copyright>$(BaseCopyright)</Copyright>-->
 		<copyright>Copyright 2022-2026 Inglobor</copyright>
