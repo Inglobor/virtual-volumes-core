@@ -211,6 +211,7 @@
 	<Target Name="UploadModuleSymbols" DependsOnTargets="ReadVersion">
 		<PropertyGroup>
 			<SymStorePath>$(SolutionFolder)..\..\..\..\bin\SymStore\symstore.exe</SymStorePath>
+			<SymStorePath Condition="'$(LocalSymStorePath)' != ''">$(LocalSymStorePath)</SymStorePath>
 		</PropertyGroup>
 
 		<Exec Command="$(SymStorePath) add /f $(TargetProjectFolder)bin\$(EffectiveBuildConfiguration)\* /r /s $(LocalServerSymbolStore) /compress /t &quot;VV-$(Version)&quot;"/>

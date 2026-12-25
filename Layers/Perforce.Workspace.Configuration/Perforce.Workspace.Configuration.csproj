@@ -6,7 +6,5 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\APIs\Api.Common\Api.Common.csproj" />
-		<ProjectReference Include="..\..\Core\Core.csproj" />
-		<ProjectReference Include="..\PerforceMirror\PerforceMirror.csproj" />
 	</ItemGroup>
 </Project>

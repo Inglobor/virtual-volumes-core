@@ -8,13 +8,18 @@
 		<None Include="Package\Package.proj" />
 	</ItemGroup>
 
+	<PropertyGroup>
+		<PrivateAssetsValue>None</PrivateAssetsValue>
+		<PrivateAssetsValue Condition="'$(BuildingPackage)' == 'true'">All</PrivateAssetsValue>
+	</PropertyGroup>
+
 	<ItemGroup>
-		<ProjectReference Include="..\..\Adapters\WW.VV.Adapters.Common\WW.VV.Adapters.Common.csproj" PrivateAssets="All"/>
-		<ProjectReference Include="..\..\Layers\Local.Configuration\Local.Configuration.csproj" PrivateAssets="All"/>
-		<ProjectReference Include="..\..\Layers\LocalMirror.Configuration\LocalMirror.Configuration.csproj" PrivateAssets="All"/>
-		<ProjectReference Include="..\..\Layers\PerforceMirror.Configuration\PerforceMirror.Configuration.csproj" PrivateAssets="All"/>
-		<ProjectReference Include="..\..\Layers\PerforceShelve.Configuration\PerforceShelve.Configuration.csproj" PrivateAssets="All"/>
-		<ProjectReference Include="..\..\Layers\Static.Configuration\Static.Configuration.csproj" PrivateAssets="All"/>
+		<ProjectReference Include="..\..\Adapters\WW.VV.Adapters.Common\WW.VV.Adapters.Common.csproj" PrivateAssets="$(PrivateAssetsValue)"/>
+		<ProjectReference Include="..\..\Layers\Local.Configuration\Local.Configuration.csproj" PrivateAssets="$(PrivateAssetsValue)"/>
+		<ProjectReference Include="..\..\Layers\LocalMirror.Configuration\LocalMirror.Configuration.csproj" PrivateAssets="$(PrivateAssetsValue)"/>
+		<ProjectReference Include="..\..\Layers\PerforceMirror.Configuration\PerforceMirror.Configuration.csproj" PrivateAssets="$(PrivateAssetsValue)"/>
+		<ProjectReference Include="..\..\Layers\PerforceShelve.Configuration\PerforceShelve.Configuration.csproj" PrivateAssets="$(PrivateAssetsValue)"/>
+		<ProjectReference Include="..\..\Layers\Static.Configuration\Static.Configuration.csproj" PrivateAssets="$(PrivateAssetsValue)"/>
 	</ItemGroup>
 
 	<!-- NuGet package -->
@@ -48,6 +53,11 @@
 		<None Include="THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="\" />-->
 	</ItemGroup>
 
+	<Target Name="EnsurePackingFlagSet" BeforeTargets="Pack;GenerateNuspec">
+		<Error Condition="'$(BuildingPackage)' != 'true'"
+			Text="You must pass -p:BuildingPackage=true when packing (e.g., dotnet pack -c Release -p:BuildingPackage=true) so internal project references are bundled properly." />
+	</Target>
+	
 	<PropertyGroup>
 		<AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
 

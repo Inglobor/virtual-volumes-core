@@ -10,7 +10,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<ProjectReference Include="..\..\Adapters\WW.VV.Adapters.Common\WW.VV.Adapters.Common.csproj" />
 		<ProjectReference Include="..\..\Common\Common\Common.csproj" />
-		<ProjectReference Include="..\..\Core.Common\Core.Common.csproj" />
 	</ItemGroup>
 </Project>

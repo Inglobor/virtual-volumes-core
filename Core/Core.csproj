@@ -28,6 +28,5 @@
 		<ProjectReference Include="..\Content\Perforce\Common\Common.csproj" />
 		<ProjectReference Include="..\Content\Perforce\ContentServer\ContentServer.csproj" />
 		<ProjectReference Include="..\Core.APIs\Core.APIs.csproj" />
-		<ProjectReference Include="..\Core.Common\Core.Common.csproj" />
 	</ItemGroup>
 </Project>

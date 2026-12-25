@@ -3,21 +3,33 @@
 	<metadata>
 		<id>VirtualVolumes.Api.Server</id>
 		<version>##VERSION##</version>
+		<!-- <Version>$(Version)</Version> -->
 		<title>Virtual volumes API for hosting volumes on server</title>
 		<authors>Inglobor</authors>
 		<owners>Inglobor</owners>
 		<description>API functionality for establishing virtual volumes hosted on server.</description>
+		<tags>filesystem storage</tags>
+
+	    <license type="expression">Apache-2.0</license>
+   		<licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+
+		<!--<Copyright>$(BaseCopyright)</Copyright>-->
+		<copyright>Copyright 2022-2026 Inglobor</copyright>
+
+    	<repository type="git" url="https://github.com/Inglobor/virtual-volumes-core" />
+
 		<dependencies>
 			<group targetFramework="net10.0">
-				<!--<dependency id="VirtualVolumes.Api.Common" exclude="all"/>-->
 				<dependency id="VirtualVolumes.Api.Common" version="##VERSION##"/>
 			</group>
 		</dependencies>
-		<readme>.\readme.md</readme>
+
+		<readme>README.md</readme>
+		<releaseNotes>Initial release (pre-release)</releaseNotes>
+
+		<projectUrl>https://github.com/Inglobor/virtual-volumes-core</projectUrl>
 	</metadata>
 	<files>
-		<!--<file src="##ContentRoot##net10.0\*.dll" target="lib\net10.0" />
-		<file src="##ContentRoot##net10.0\*.pdb" target="lib\net10.0" />-->
 		<file src="##ContentRoot##net10.0\WW.VV.Adapters.Remote.dll" target="lib\net10.0" />
 		<file src="##ContentRoot##net10.0\WW.VV.Adapters.Remote.pdb" target="lib\net10.0" />
 		<file src="##ContentRoot##net10.0\WW.VV.Api.Server.dll" target="lib\net10.0" />
@@ -29,10 +41,8 @@
 		<file src="##ContentRoot##net10.0\WW.VV.Layers.Filter.Configuration.dll" target="lib\net10.0" />
 		<file src="##ContentRoot##net10.0\WW.VV.Layers.Filter.Configuration.pdb" target="lib\net10.0" />
 
-		<!--<file src="##ContentRoot##net10.0\*.so" target="build\native"/>-->
-		<!--<file src="##ContentRoot##net10.0\*.dylib" target="build\native" />-->
-		<file src="##ContentRoot##..\..\Package\VirtualVolumes.Api.Server.targets" target="build" />
-		<file src="##ContentRoot##..\..\Package\readme.md" />
+		<!-- <file src="##ContentRoot##..\..\Package\VirtualVolumes.Api.Server.targets" target="build" /> -->
+		<file src="##ContentRoot##..\..\Package\README.md" />
 	</files>
 	<contentFiles>
 	</contentFiles>
